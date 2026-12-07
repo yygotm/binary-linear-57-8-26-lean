@@ -62,6 +62,16 @@ For the release verification, I compiled all 2,172 modules from an empty project
 
 The Lean sources of the length-60 dependency are included under their original module names, copied from commit `61fd95b7c12e0359b2f3acf9ad221d759f744fa7` of the [length-60 repository](https://github.com/yygotm/binary-linear-60-8-28-lean). I removed the comments and kept the Lean code unchanged.
 
+## Written proof and Python checks
+
+The [proof directory](proof/) contains the English write-up [PROOF57.md](proof/PROOF57.md) and the Python checks with their certificates. These are the files I sent to S. Kurz on 3 December 2026, published with his permission. I normalized their line endings and, in PROOF57.md, changed only the math delimiters so that GitHub renders the formulas. The sent PROOF57.md has SHA-256 `a2dee91b91468a6fb4b3a6e1542b6aa5707a0f86352f79750dea37c43f45b03d`. The written proof cites the lower bound in van Tilborg’s $n_2(7,26)=56$ for the length-55 step, which the Lean development proves in `BinaryD26`. The checks need Python 3.10 or later, use only the standard library and took about 13 seconds on the verification machine. From the repository root run
+
+```sh
+python -I -B proof/verify_all.py
+```
+
+The expected last line begins with `All length-57 checks passed`. Some script descriptions and checker messages keep section numbers from earlier drafts. PROOF57.md names scripts for many of the finite checks. The verifier also prints cross-references for some older section numbers. NumPy and SciPy are used only by optional modes: regenerating certificates (`--certify`) and exploratory floating-point LPs (`seven_columns.py` without `--exact`, and `joint_weights.py`). The checks above do not use them.
+
 ## Acknowledgement and role of AI
 
 I credit S. Kurz's unpublished notes (personal communication) for reductions using the radical and totally singular spaces, the five-point frame and its Walsh description, and the passage to length 60 by changing columns. The notes also motivated testing a weight bound in three branches. The proof derives the bounds it uses. The length-60 argument credits the same notes for divisibility, local moments, the auxiliary code and low-weight cubics.
